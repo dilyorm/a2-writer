@@ -316,9 +316,9 @@ function articleMD(){
 }
 function send(text){
   if(window.dusk&&dusk.send){dusk.send(text);toast('Sent to your tutor')}
-  else copy(text).then(()=>toast('Copied. Paste it in your chat with NUU tutor'));
+  else copy(text).then(()=>toast('Copied. Paste it in your chat with NUU tutor'),()=>toast('Copy blocked. Use Download as Markdown'));
 }
-function copy(t){return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()}
+function copy(t){const fb=()=>{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok?Promise.resolve():Promise.reject()};return (navigator.clipboard&&window.isSecureContext)?navigator.clipboard.writeText(t).catch(fb):fb()}
 function tutorSec(id){
   const s=SECS.find(x=>x.id===id); const t=S.t[id]||'';
   if(!words(t)) return toast('Write something first');
